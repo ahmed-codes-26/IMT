@@ -167,6 +167,8 @@ h2 span { color: var(--color-copper-deep); }
 .product-trigger:focus-visible { outline-offset: -3px; }
 .product-image { position: relative; aspect-ratio: 1.4; background: var(--color-paper); }
 .product-image img { position: absolute; inset: 8% 7%; width: 86%; height: 84%; object-fit: contain; }
+.product-grid[data-ready="false"] img { opacity: 0; }
+.product-grid[data-ready="false"] .product-image::after { content: ""; position: absolute; inset: 26% 24%; background: var(--color-paper-deep); border-radius: 2px; }
 .product-label { padding: .65rem .9rem .8rem; font-weight: 600; line-height: 1.4; }
 .product-trigger:is(:hover, :focus-visible) .product-label { color: var(--color-copper-deep); }
 .image-caption { margin: 1rem 0 0; color: var(--color-ink-soft); font-size: .875rem; }
@@ -178,9 +180,12 @@ h2 span { color: var(--color-copper-deep); }
   .product-detail[open][data-closing="true"] { animation: close-product .26s ease-in-out both; }
   .product-detail[open][data-closing="true"]::backdrop { animation: exit-backdrop .26s ease both; }
   .product-grid { animation: show-catalog-products .23s ease-out both; }
+  .product-grid[data-ready="true"] img { transition: opacity .18s ease-out; }
+  .product-grid[data-ready="false"] .product-image::after { animation: catalog-skeleton 1s ease-in-out infinite alternate; }
   .filter-options { animation: enter-backdrop .18s ease-out both; }
   .product-detail-track[data-sliding="true"] { transition: transform .32s cubic-bezier(.24, .66, .29, 1); }
 }
+@keyframes catalog-skeleton { from { opacity: .55; } }
 @keyframes open-product { from { opacity: 0; transform: translateY(.65rem) scale(.975); } }
 @keyframes close-product {
   from { opacity: var(--product-opacity-start, 1); transform: var(--product-close-start, none); }

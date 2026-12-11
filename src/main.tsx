@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/archivo/latin-400.css'
 import '@fontsource/archivo/latin-600.css'
@@ -159,6 +159,24 @@ function CopperStory({ language }: { language: Language }) {
 type FilterMode = 'family' | 'job'
 type Product = typeof products[number]
 
+function ProductGrid({ children }: { children: ReactNode }) {
+  const grid = useRef<HTMLUListElement>(null)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    if (!grid.current) return
+    let active = true
+    const images = Array.from(grid.current.querySelectorAll('img'))
+    // A failed image should not hold up the rest of the filter results.
+    Promise.allSettled(images.map((image) => image.decode())).then(() => {
+      if (active) setReady(true)
+    })
+    return () => { active = false }
+  }, [])
+
+  return <ul ref={grid} className="product-grid" data-ready={ready} aria-busy={!ready}>{children}</ul>
+}
+
 function Catalog({ language }: { language: Language }) {
   const [mode, setMode] = useState<FilterMode>('family')
   const [filters, setFilters] = useState({ family: families[0].id as string, job: jobs[0].id as string })
@@ -289,14 +307,14 @@ function Catalog({ language }: { language: Language }) {
           <h3 id="catalog-results-title" aria-live="polite">{t(active.name)}</h3>
           {family && <p>{t(family.description)}</p>}
         </div>
-        <ul className="product-grid" key={filterKey}>
+        <ProductGrid key={filterKey}>
           {visible.map((item) => <li className="product" key={item.id}>
             <button type="button" className="product-trigger" aria-haspopup="dialog" onClick={(event) => openProduct(item, event.currentTarget)}>
-              <span className="product-image"><img src={asset(item.id)} alt="" loading="lazy" decoding="async" /></span>
+              <span className="product-image"><img src={asset(item.id)} alt="" fetchPriority="low" decoding="async" /></span>
               <span className="product-label">{t(item.name)}</span>
             </button>
           </li>)}
-        </ul>
+        </ProductGrid>
         <p className="image-caption">{t(['Product images are illustrative', 'مصنوعات کی تصاویر وضاحتی ہیں'])}</p>
       </div>
     </div>
