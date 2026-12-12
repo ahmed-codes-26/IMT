@@ -21,6 +21,7 @@ const descriptions = {
   'copper-strip-patti': ["Flat copper strip used in earthing and lightning protection systems","ارتھنگ اور بجلی سے تحفظ کے نظام میں استعمال ہونے والی چپٹی کاپر پٹی"],
   'copper-rope': ["Flexible stranded copper conductor for bonding and earthing connections","بانڈنگ اور ارتھنگ کنکشن کے لیے لچکدار تاروں سے بنی کاپر رسی"],
   'copper-busbar': ["Rigid copper conductor that distributes current inside electrical panels","الیکٹریکل پینل کے اندر کرنٹ تقسیم کرنے والا سخت کاپر کنڈکٹر"],
+  'earthing-rod': ["Pointed ground electrode for connecting an earthing system to the soil","ارتھنگ نظام کو زمین سے جوڑنے کے لیے نوک دار ارتھنگ راڈ"],
   'lightning-arrester': ["A rooftop terminal connected to a building’s lightning protection system","عمارت کے بجلی سے تحفظ کے نظام سے جڑا چھت پر لگنے والا ٹرمینل"],
   'arrester-base': ["Mounting base that supports a lightning arrester or air terminal","لائٹننگ اریسٹر یا ایئر ٹرمینل کو سہارا دینے والا ماؤنٹنگ بیس"],
   'earth-test-point': ["Accessible connection point for checking an earthing system","ارتھنگ نظام کی جانچ کے لیے قابل رسائی کنکشن پوائنٹ"],
@@ -81,6 +82,7 @@ export const products = [
     ['copper-busbar', 'Copper busbars', 'کاپر بسبار'],
   ]),
   ...productsFor('earthing', [
+    ['earthing-rod', 'Pointed earthing rods', 'نوک دار ارتھنگ راڈ'],
     ['lightning-arrester', 'Lightning arresters', 'لائٹننگ اریسٹر'],
     ['arrester-base', 'Arrester bases', 'اریسٹر بیس'],
     ['earth-test-point', 'Earth test points', 'ارتھ ٹیسٹ پوائنٹ'],
@@ -131,7 +133,7 @@ export const products = [
 ]
 
 export const jobs = [
-  { id: 'earthing-building', name: ['Earthing a building', 'عمارت کی ارتھنگ'], products: ['copper-strip-patti', 'earth-test-point', 'db-earth-wire', 'earth-connection', 'earthing-clamp', 'strip-joint', 'strip-saddle'] },
+  { id: 'earthing-building', name: ['Earthing a building', 'عمارت کی ارتھنگ'], products: ['earthing-rod', 'copper-strip-patti', 'earth-test-point', 'db-earth-wire', 'earth-connection', 'earthing-clamp', 'strip-joint', 'strip-saddle'] },
   { id: 'lightning-protection', name: ['Lightning protection', 'بجلی سے تحفظ'], products: ['lightning-arrester', 'arrester-base', 'copper-strip-patti', 'earthing-clamp'] },
   { id: 'mounting-solar', name: ['Mounting solar panels', 'سولر پینل لگانا'], products: ['solar-mounting-rail', 'solar-mounting-clamp', 'solar-fasteners', 'solar-hardware'] },
   { id: 'panel-cable-work', name: ['Panel & cable work', 'پینل اور کیبل کا کام'], products: ['copper-busbar', 'copper-strip-patti', 'brass-cable-gland', 'bimetallic-lug', 'lugs', 'gi-gland', 'pvc-gland', 'slotted-duct', 'insulator', 'heat-shrink'] },
