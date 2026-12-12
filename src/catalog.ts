@@ -132,6 +132,24 @@ export const products = [
   ]),
 ]
 
+const searchAliases: Partial<Record<ProductId, string>> = {
+  'earthing-rod': 'ground rod grounding rod',
+  'pvc-gland': 'PVC cable gland',
+  'gi-gland': 'GI cable gland',
+}
+
+type ProductId = keyof typeof descriptions
+
+export function searchProducts(query: string) {
+  const terms = query.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)
+  if (!terms) return null
+
+  return products.filter(({ id, name }) => {
+    const searchable = `${name.join(' ')} ${id} ${searchAliases[id] ?? ''}`.normalize('NFKC').toLowerCase()
+    return terms.every((term) => searchable.includes(term))
+  })
+}
+
 export const jobs = [
   { id: 'earthing-building', name: ['Earthing a building', 'عمارت کی ارتھنگ'], products: ['earthing-rod', 'copper-strip-patti', 'earth-test-point', 'db-earth-wire', 'earth-connection', 'earthing-clamp', 'strip-joint', 'strip-saddle'] },
   { id: 'lightning-protection', name: ['Lightning protection', 'بجلی سے تحفظ'], products: ['lightning-arrester', 'arrester-base', 'copper-strip-patti', 'earthing-clamp'] },

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource/archivo/latin-400.css'
 import '@fontsource/archivo/latin-600.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
-import { asset, families, jobs, localize, products, type Language, type Localized } from './catalog'
+import { asset, families, jobs, localize, products, searchProducts, type Language, type Localized } from './catalog'
 import { getMaghribEstimate, shopLatitude, shopLongitude } from './shopHours'
 import lightningRodPhoto from '../assets/copper-practice/lightning-rod.webp'
 import motorPanelPhoto from '../assets/copper-practice/motor-panel.webp'
@@ -178,6 +178,7 @@ function ProductGrid({ children }: { children: ReactNode }) {
 }
 
 function Catalog({ language }: { language: Language }) {
+  const [query, setQuery] = useState('')
   const [mode, setMode] = useState<FilterMode>('family')
   const [filters, setFilters] = useState({ family: families[0].id as string, job: jobs[0].id as string })
   const [filterMenuOpen, setFilterMenuOpen] = useState(false)
@@ -185,6 +186,7 @@ function Catalog({ language }: { language: Language }) {
   const [productClosing, setProductClosing] = useState(false)
   const [productSliding, setProductSliding] = useState(false)
   const results = useRef<HTMLDivElement>(null)
+  const searchInput = useRef<HTMLInputElement>(null)
   const filterMenu = useRef<HTMLDivElement>(null)
   const filterToggle = useRef<HTMLButtonElement>(null)
   const detail = useRef<HTMLDialogElement>(null)
@@ -195,7 +197,9 @@ function Catalog({ language }: { language: Language }) {
   const options = mode === 'family' ? families : jobs
   const family = mode === 'family' ? families.find((item) => item.id === filters.family) : undefined
   const job = mode === 'job' ? jobs.find((item) => item.id === filters.job) : undefined
-  const visible = products.filter((item) => (
+  const matches = searchProducts(query)
+  const isSearching = matches !== null
+  const visible = matches ?? products.filter((item) => (
     family && (item.family === family.id || (family.id === 'earthing' && item.id === 'copper-strip-patti'))
   ) || job?.products.some((id) => id === item.id))
   const active = family ?? job ?? families[0]
@@ -274,8 +278,20 @@ function Catalog({ language }: { language: Language }) {
 
   return <section className="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
     <h2 id="catalog-heading">{t(['Product catalog', 'مصنوعات کا کیٹلاگ'])}</h2>
-    <div className="catalog-layout">
-      <div className="catalog-controls" id="jobs">
+    <div className="catalog-search" role="search" aria-labelledby="catalog-search-label">
+      <label id="catalog-search-label" htmlFor="catalog-search">{t(['Search products', 'مصنوعات تلاش کریں'])}</label>
+      <div className="catalog-search-field">
+        <input id="catalog-search" ref={searchInput} type="search" dir="auto" value={query}
+          placeholder={t(['e.g. copper rod or cable gland', 'مثلاً کاپر راڈ یا کیبل گلینڈ'])}
+          aria-controls="catalog-results" onChange={(event) => setQuery(event.target.value)} />
+        {query && <button type="button" onClick={() => {
+          setQuery('')
+          searchInput.current?.focus()
+        }}>{t(['Clear', 'صاف کریں'])}</button>}
+      </div>
+    </div>
+    <div className="catalog-layout" data-searching={isSearching}>
+      <div className="catalog-controls" id="jobs" hidden={isSearching}>
         <div className="catalog-modes" role="group" aria-label={t(['Browse by', 'تلاش کی قسم'])}>
           <button type="button" aria-pressed={mode === 'family'} aria-controls="catalog-filter-options" onClick={() => changeMode('family')}>{t(['By material', 'میٹریل کے لحاظ سے'])}</button>
           <button type="button" aria-pressed={mode === 'job'} aria-controls="catalog-filter-options" onClick={() => changeMode('job')}>{t(['By job', 'کام کے لحاظ سے'])}</button>
@@ -302,20 +318,23 @@ function Catalog({ language }: { language: Language }) {
           </div>
         </div>
       </div>
-      <div className="catalog-result" ref={results} role="region" aria-labelledby="catalog-results-title">
+      <div className="catalog-result" id="catalog-results" ref={results} role="region" aria-labelledby="catalog-results-title">
         <div className="result-title">
-          <h3 id="catalog-results-title" aria-live="polite">{t(active.name)}</h3>
-          {family && <p>{t(family.description)}</p>}
+          <h3 id="catalog-results-title" aria-live="polite">{isSearching ? t(['Search results', 'تلاش کے نتائج']) : t(active.name)}</h3>
+          {!isSearching && family && <p>{t(family.description)}</p>}
+          <p role="status">{isSearching && (visible.length === 0
+            ? t(['No products found. Try another product name.', 'کوئی مصنوعات نہیں ملیں۔ دوسرا نام تلاش کریں۔'])
+            : `${visible.length.toLocaleString(language)} ${t([visible.length === 1 ? 'product found' : 'products found', 'نتائج ملے'])}`)}</p>
         </div>
-        <ProductGrid key={filterKey}>
+        {visible.length > 0 && <ProductGrid key={isSearching ? 'search' : filterKey}>
           {visible.map((item) => <li className="product" key={item.id}>
             <button type="button" className="product-trigger" aria-haspopup="dialog" onClick={(event) => openProduct(item, event.currentTarget)}>
               <span className="product-image"><img src={asset(item.id)} alt="" fetchPriority="low" decoding="async" /></span>
               <span className="product-label">{t(item.name)}</span>
             </button>
           </li>)}
-        </ProductGrid>
-        <p className="image-caption">{t(['Product images are illustrative', 'مصنوعات کی تصاویر وضاحتی ہیں'])}</p>
+        </ProductGrid>}
+        {visible.length > 0 && <p className="image-caption">{t(['Product images are illustrative', 'مصنوعات کی تصاویر وضاحتی ہیں'])}</p>}
       </div>
     </div>
     <dialog ref={detail} className="product-detail" data-closing={productClosing} aria-labelledby="product-detail-title" aria-describedby="product-detail-copy" onClose={() => {
