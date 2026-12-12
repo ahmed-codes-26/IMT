@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type Mous
 import { createRoot } from 'react-dom/client'
 import '@fontsource/archivo/latin-400.css'
 import '@fontsource/archivo/latin-600.css'
-import '@fontsource/big-shoulders-display/latin-800'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import { asset, families, jobs, localize, products, type Language, type Localized } from './catalog'
 import { getMaghribEstimate, shopLatitude, shopLongitude } from './shopHours'
@@ -604,8 +603,6 @@ function Location({ language }: { language: Language }) {
                   {t(['Today around', 'آج تقریباً'])}{' '}<bdi dir="ltr">{maghribEstimate}</bdi>
                 </small>}
               </dd>
-              <dt>{t(['Pickup details', 'سامان لینے کی تفصیل'])}</dt>
-              <dd>{t(['To be confirmed', 'تصدیق باقی ہے'])}</dd>
             </dl>
           </div>
         </div>

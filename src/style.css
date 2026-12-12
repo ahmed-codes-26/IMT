@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource/big-shoulders-display/latin-800";
 
 @theme {
   --color-base: #fcfaf6;
