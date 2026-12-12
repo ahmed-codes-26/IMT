@@ -5,6 +5,7 @@ import '@fontsource/archivo/latin-600.css'
 import '@fontsource/big-shoulders-display/latin-800'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import { asset, families, jobs, localize, products, type Language, type Localized } from './catalog'
+import { getMaghribEstimate, shopLatitude, shopLongitude } from './shopHours'
 import lightningRodPhoto from '../assets/copper-practice/lightning-rod.webp'
 import motorPanelPhoto from '../assets/copper-practice/motor-panel.webp'
 import waterLinesPhoto from '../assets/copper-practice/water-lines.webp'
@@ -519,7 +520,7 @@ function SiteHeader({ language, onLanguageChange }: { language: Language; onLang
 }
 
 const shopMapEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.8006344870732!2d73.0493968!3d33.6882261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfdd8054e865%3A0xf7a9ca3459f9228d!2sIslamabad%20Metal%20Traders!5e0!3m2!1sen!2s!4v1796987140812!5m2!1sen!2s'
-const shopDirections = 'https://www.google.com/maps/dir/?api=1&destination=33.6882261%2C73.0493968'
+const shopDirections = `https://www.google.com/maps/dir/?api=1&destination=${shopLatitude}%2C${shopLongitude}`
 const shopWhatsApp = '923219508974'
 const shopPhoneDisplay = '0321-9508974'
 const shopPhoneTel = '+923219508974'
@@ -559,6 +560,17 @@ function AboutShop({ language }: { language: Language }) {
 
 function Location({ language }: { language: Language }) {
   const t = (pair: Localized) => localize(pair, language)
+  const [maghribEstimate, setMaghribEstimate] = useState(() => getMaghribEstimate())
+
+  useEffect(() => {
+    const refreshEstimate = () => setMaghribEstimate(getMaghribEstimate())
+    const timer = window.setInterval(refreshEstimate, 60_000)
+    document.addEventListener('visibilitychange', refreshEstimate)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refreshEstimate)
+    }
+  }, [])
 
   return <section className="location" id="location" aria-labelledby="location-heading">
     <div className="wrap">
@@ -586,7 +598,12 @@ function Location({ language }: { language: Language }) {
               <dt>{t(['Landmark', 'قریبی نشانی'])}</dt>
               <dd>{t(['Suparco Chowk', 'سپارکو چوک'])}</dd>
               <dt>{t(['Opening hours', 'اوقات کار'])}</dt>
-              <dd>{t(['To be confirmed', 'تصدیق باقی ہے'])}</dd>
+              <dd>
+                <bdi dir="ltr"><time dateTime="09:00">09:00 AM</time></bdi>{' '}{t(['to Maghrib', 'سے مغرب تک'])}
+                {maghribEstimate && <small className="hours-estimate">
+                  {t(['Today around', 'آج تقریباً'])}{' '}<bdi dir="ltr">{maghribEstimate}</bdi>
+                </small>}
+              </dd>
               <dt>{t(['Pickup details', 'سامان لینے کی تفصیل'])}</dt>
               <dd>{t(['To be confirmed', 'تصدیق باقی ہے'])}</dd>
             </dl>
@@ -737,6 +754,7 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow">{t(['G-8/1 Islamabad', 'جی ۸/۱ اسلام آباد'])}</p>
             <h1 id="hero-heading"><span>{t(['Copper', 'کاپر'])}</span>{t([' & electrical supplies', ' اور الیکٹریکل سپلائیز'])}</h1>
+            <p className="hero-tagline">{t(['99% pure copper', '۹۹٪ خالص کاپر'])}</p>
             <p className="hero-description">{t(['Copper, earthing materials, electrical fittings, steel hardware, and solar mounting accessories', 'کاپر، ارتھنگ کا سامان، الیکٹریکل فٹنگز، اسٹیل ہارڈویئر اور سولر ماؤنٹنگ ایکسیسریز'])}</p>
             <a className="catalog-link" href="#catalog">{t(['Explore the catalog', 'کیٹلاگ دیکھیں'])}</a>
           </div>
@@ -756,7 +774,10 @@ function App() {
     </main>
     <footer><div className="wrap footer-inner">
       <a className="logo" href="#top" aria-label={t(['Islamabad Metal Traders home', 'اسلام آباد میٹل ٹریڈرز ہوم'])}><img src={asset('imt-logo')} width="360" height="184" alt="" loading="lazy" /></a>
-      <p>{t(['G-8/1, Islamabad', 'جی ۸/۱، اسلام آباد'])}</p>
+      <div className="footer-details">
+        <p>{t(['G-8/1, Islamabad', 'جی ۸/۱، اسلام آباد'])}</p>
+        <p><bdi lang="en" dir="ltr">Made by Ahmed Ali</bdi></p>
+      </div>
     </div></footer>
   </>
 }

@@ -92,7 +92,8 @@ h1 { font-size: clamp(4rem, 7.7vw, 8rem); max-inline-size: 9ch; }
 h1 span { color: var(--color-copper-deep); }
 h2 { font-size: clamp(3.2rem, 6.7vw, 6.6rem); }
 h2 span { color: var(--color-copper-deep); }
-.hero-description { color: var(--color-ink-soft); max-width: 26rem; line-height: 1.6; margin: 1.5rem 0 1.6rem; }
+.hero-tagline { margin-block-start: 1rem; padding-inline-start: .65rem; border-inline-start: 3px solid var(--color-copper); color: var(--color-copper-deep); font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 600; }
+.hero-description { color: var(--color-ink-soft); max-width: 26rem; line-height: 1.6; margin: .8rem 0 1.6rem; }
 .catalog-link { display: inline-flex; align-items: center; padding: .83rem 1.35rem; border-radius: 2px; background: var(--color-action); color: #fff; font-weight: 600; min-height: 2.9rem; }
 .catalog-link:hover { background: #a8182b; }
 
@@ -105,8 +106,9 @@ h2 span { color: var(--color-copper-deep); }
   html { scroll-behavior: smooth; }
   .hero-copy > * { animation: rise .68s cubic-bezier(.2,.7,.3,1) both; }
   .hero-copy > h1 { animation-delay: .09s; }
-  .hero-description { animation-delay: .16s; }
-  .hero-copy > .catalog-link { animation-delay: .23s; }
+  .hero-tagline { animation-delay: .16s; }
+  .hero-description { animation-delay: .23s; }
+  .hero-copy > .catalog-link { animation-delay: .30s; }
   .hero-visual[data-loaded="true"] .hero-art { animation: uncover-copper .88s cubic-bezier(.21,.7,.23,1) both; }
   .hero-visual[data-loaded="true"] img { animation: settle-copper 1.12s cubic-bezier(.21,.7,.23,1) both; }
   .catalog-link { transition: background-color .18s ease; }
@@ -241,6 +243,7 @@ h2 span { color: var(--color-copper-deep); }
 .visit-details h3 { font-size: 1.1rem; font-weight: 600; }
 .visit-details dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: baseline; gap: .35rem .8rem; margin-block-start: .55rem; }
 .visit-details dd { margin: 0; color: var(--color-ink-soft); }
+.hours-estimate { display: block; font-size: .875rem; }
 .location-map-frame { display: grid; padding: .35rem; min-inline-size: 0; background: var(--color-base); border: 1px solid var(--color-line); }
 .location-map { display: block; inline-size: 100%; min-block-size: clamp(18.5rem, 35vw, 27rem); min-inline-size: 0; background: var(--color-paper); border: 0; }
 :root[lang="ur"] :is(.about-shop h2, .location > .wrap > h2, .contact h2) { font-size: clamp(2.15rem, 4.7vw, 4.5rem); }
@@ -285,6 +288,7 @@ h2 span { color: var(--color-copper-deep); }
 
 footer { background: var(--color-paper-deep); border-block-start: 1px solid var(--color-line); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 6rem; }
+.footer-details { display: grid; gap: .35rem; text-align: end; }
 .footer-inner p { margin: 0; font: .84rem var(--font-mono); color: var(--color-ink-soft); }
 
 :root[lang="ur"] :is(h1, h2, h3, .eyebrow, .stage-caption, figcaption, .footer-inner p) { font-family: inherit; letter-spacing: normal; line-height: 2; }
