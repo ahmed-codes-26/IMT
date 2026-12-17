@@ -542,7 +542,7 @@ const shopDirections = `https://www.google.com/maps/dir/?api=1&destination=${sho
 const shopWhatsApp = '923219508974'
 const shopPhoneDisplay = '0321-9508974'
 const shopPhoneTel = '+923219508974'
-const shopEmails = ['abdul288787@gmail.com', 'abdulsalam03219@gmail.com']
+const shopEmail = 'abdulsalam@islamabadmetaltraders.com'
 const shopAddress = [
   ['Shop 3, Plot 77, I&T Center', 'دکان ۳، پلاٹ ۷۷، آئی اینڈ ٹی سینٹر'],
   ['Near Suparco Chowk, G-8/1, Islamabad', 'سپارکو چوک کے قریب، جی ۸/۱، اسلام آباد'],
@@ -606,9 +606,9 @@ function Location({ language }: { language: Language }) {
             <dt>{t(['Phone', 'فون'])}</dt>
             <dd><a className="shop-contact-link" href={`tel:${shopPhoneTel}`}><bdi dir="ltr">{shopPhoneDisplay}</bdi></a></dd>
             <dt>{t(['Email', 'ای میل'])}</dt>
-            {shopEmails.map((email) => <dd key={email}>
-              <a className="shop-contact-link" href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a>
-            </dd>)}
+            <dd>
+              <a className="shop-contact-link" href={`mailto:${shopEmail}`}><bdi dir="ltr">{shopEmail}</bdi></a>
+            </dd>
           </dl>
           <div className="visit-details">
             <h3>{t(['Before you visit', 'آنے سے پہلے'])}</h3>
